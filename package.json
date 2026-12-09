@@ -1,0 +1,11 @@
+{
+  "name": "sfgate-playoff-tracker",
+  "private": true,
+  "description": "SFGATE NFC and 49ers playoff scenario pages. Data refreshes automatically via GitHub Actions; Netlify publishes the site folder.",
+  "scripts": {
+    "fetch": "node scripts/fetch.js",
+    "build": "node scripts/build.js",
+    "update": "node scripts/fetch.js && node scripts/build.js"
+  },
+  "engines": { "node": ">=18" }
+}
