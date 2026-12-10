@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC playoff scenarios | SFGATE</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>.swap{display:inline-flex;align-items:center;gap:8px;margin:2px 0 14px;padding:10px 16px;border-radius:999px;background:#aa0000;color:#fff;font-weight:800;font-size:14.5px;text-decoration:none}.swap:hover{background:#8a0000}.swap.alt{background:#111}.swap.alt:hover{background:#333}</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zqz3zdw7kt");
+</script>
+</head><body><div class="wrap">
+<div class="kicker">NFC playoff tracker</div>
+<h1>NFC playoff scenarios: Pick the games, see where your team lands</h1>
+<p class="dek">Who’s in line for the No. 1 seed, every NFC team’s playoff chances, this week’s clinching and elimination scenarios, and a tool to pick every remaining game and see where any NFC team lands, with the NFL’s tiebreakers applied.</p>
+<div class="stamp" id="stamp"></div>
+<a class="swap" href="../49ers/">Just here for the 49ers? See the 49ers version →</a>
+<nav class="nav"><a href="#no1">No. 1 seed race</a><a href="#nfc">NFC picture</a><a href="#nfcweek">This week</a><a href="#picker">Pick the games</a></nav>
+<section class="sec" id="no1">
+<h2 class="big2">Who gets the NFC’s No. 1 seed?</h2>
+<p class="sd" id="no1-sd"></p>
+<div class="n1ctl" id="n1ctl"></div>
+<table class="g5" id="g5"></table>
+<div class="legend2" id="g5leg"></div>
+<div class="n1res" id="n1res" style="margin-top:12px"></div>
+<p class="small">Every combination of these four teams’ remaining games was tested, with the rest of the league’s games filled in at random. “Most likely” squares are ones where other results, like which teams they beat or how other contenders finish, can still change the outcome. Ties aren’t included.</p>
+</section>
+<section class="sec" id="nfc">
+<h2 class="big2">The whole NFC playoff picture</h2>
+<p class="sd">Where all 16 NFC teams stand <span id="nfc-left"></span>, in order of where they’d be seeded if the season ended today. Seven teams make the playoffs: the four division winners (seeds 1-4) and three wild cards (5-7).</p>
+<div class="nfcwrap"><table class="nfct"><thead><tr><th>Seed</th><th>Team</th><th>Record</th><th>Make playoffs</th><th>Win division</th><th>No. 1 seed</th></tr></thead><tbody id="nfc-body"></tbody></table></div>
+<p class="small">Chances come from <span id="nfc-n"></span> simulations of every remaining NFL game, with each game treated as a 50-50 coin flip and the NFL’s tiebreakers applied. They show how many paths each team has, not betting odds or a prediction. “0%” means the team can’t get there under any combination of results our model tested. “&lt;1%” means it’s still possible but happened in fewer than 1 in 100 simulations.</p>
+</section>
+<section class="sec" id="nfcweek">
+<h2 class="big2">This week: Who can clinch or be eliminated</h2>
+<p class="small" id="nfcweek-when" style="margin-top:0"></p>
+<div id="nfcweek-body"></div>
+<p class="small">SFGATE’s model, not an official NFL list. The NFL publishes official clinching scenarios each week.</p>
+</section>
+<section class="sec" id="picker">
+<h2 class="big2">Pick the games: Where does your team land?</h2>
+<p class="sd">Choose your team, then pick winners for any remaining games. The tracker shows whether your team has clinched a playoff spot, its division or the No. 1 seed, and where it would be seeded.</p>
+<div class="teampick"><label for="team">Your team</label><select id="team"></select></div>
+<h2>Your scenario</h2>
+  <div class="status">
+    <div class="card" id="c-berth"><div class="lbl">Playoff spot</div><div class="val">…</div><div class="sub"></div></div>
+    <div class="card" id="c-div"><div class="lbl" id="divlbl">Division title</div><div class="val">…</div><div class="sub"></div></div>
+    <div class="card" id="c-one"><div class="lbl">No. 1 seed</div><div class="val">…</div><div class="sub"></div></div>
+  </div>
+  <p class="seedline" id="seedline"></p>
+  <div class="why" id="why" style="display:none"></div>
+  <div class="calc" id="calc"></div>
+
+  <h2>NFC standings with your picks</h2>
+  <div class="nfcwrap"><table class="racet">
+    <thead><tr><th class="r">Seed</th><th>Team</th><th class="r">Now</th><th class="r">Your picks</th><th class="r">Left</th></tr></thead>
+    <tbody id="race"></tbody>
+  </table></div>
+  <p class="small">Seeds use your picks plus every team’s record so far, as if the unpicked games weren’t played.</p>
+
+  <h2>Pick the games</h2>
+  <div class="tools">
+    <button class="tool" id="b-win">Win out</button>
+    <button class="tool" id="b-lose">Lose out</button>
+    <button class="tool" id="b-clear">Clear all picks</button>
+  </div>
+  <div class="glabel" id="glabel1"></div>
+  <div id="games"></div>
+  <details id="more" open><summary>Other games involving NFC teams</summary><div id="games2"></div></details>
+
+  <div class="note">
+    <p><b>How this works:</b> For any games you leave unpicked, the tracker tests the best and worst possible results for your team and applies the NFL’s tiebreaking procedures: head-to-head, division and conference record, common games, strength of victory, strength of schedule, points-scored and points-allowed rankings, and net points. (Net touchdowns, the step before a coin toss, isn’t modeled.) “Clinched” means your team gets it no matter how the unpicked games go; “Eliminated” means it can’t. Ties aren’t included. With many games unpicked, the best and worst cases come from a search of likely paths, not every possible combination.</p>
+    <p>This is SFGATE’s model, not an official NFL projection. The NFL publishes official clinching scenarios each week.</p>
+  </div>
+
+</section>
+<div class="tbm" id="tbm" hidden><div class="tbbox" role="dialog" aria-modal="true" aria-labelledby="tbt"><button class="tbx" id="tbx" aria-label="Close">×</button><div class="tbk">Tiebreaker</div><h3 id="tbt"></h3><div id="tbp"></div><div class="tbs"><b>Across every scenario where both teams finish with these records:</b> <span id="tbs"></span> get the No. 1 seed. The other teams’ records can shift those odds; set them in the grid to see.</div></div></div>
+</div>
+<script src="../assets/teams.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/bounds.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/nfc.js"></script>
+<script src="../assets/picker.js"></script>
+</body></html>
