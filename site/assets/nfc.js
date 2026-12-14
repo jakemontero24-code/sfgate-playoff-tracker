@@ -48,7 +48,7 @@ const {D,NM,rec,lighten,lst,recOf,scenarioLines}=window.U;
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});})();
 // ---------- NFC table ----------
 (function(){const tb=document.getElementById('nfc-body');if(!tb)return;
-  const pc=(x,z)=>z?'0%':x>=0.995?'&gt;99%':x<0.005?'&lt;1%':Math.round(x*100)+'%';
+  const pc=(x,z)=>z?'0%':x>=1?'100%':x>=0.995?'&gt;99%':x<0.005?'&lt;1%':Math.round(x*100)+'%';
   const bar=(x,c,z)=>`<div class="pb"><i><span style="width:${z||x<0.005?0:Math.max(1,Math.round(x*100))}%;background:${c}"></span></i><em>${pc(x,z)}</em></div>`;
   tb.innerHTML=D.TABLE.map((r,k)=>`<tr${k===6?' class="cut"':''}><td class="sd">${r.seed||''}</td><td class="tm"><b>${NM[r.t]}</b><span>${r.div}</span></td><td class="rc">${r.rec}</td><td>${bar(r.po,'#111',r.zpo)}</td><td>${bar(r.dv,'#777',r.zdv)}</td><td>${bar(r.one,'#aa0000',r.zone)}</td></tr>`).join('');
   document.getElementById('nfc-n').textContent=D.SIMN.toLocaleString('en-US');
