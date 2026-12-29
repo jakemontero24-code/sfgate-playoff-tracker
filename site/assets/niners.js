@@ -12,7 +12,7 @@ const {D,NM,when,rec,recOf,scenarioLines}=window.U;const A=D.A;const S=D.SFWEEK;
   const lines=scenarioLines(A).clinch;
   const already=[];if(st.berth==='clinched')already.push('a playoff spot');if(st.div==='clinched')already.push('the '+divShort+' title');
   sd.innerHTML=(already.length?`The ${NM[A]} (${recOf[A]}) have already clinched ${already.join(' and ')}. `:`The ${NM[A]} are ${recOf[A]}. `)+(lines.length?lines.map(l=>l.replace(/^<b>.*?<\/b> /,'They ')).join(' '):`They can’t clinch anything new this week.`);
-  if(!S.cells){body.innerHTML=S.next?`<p class="small">Next game: ${NM[S.next.away]} at ${NM[S.next.home]}, ${when(S.next.d)}</p>`:'';return;}
+  if(!S.cells){const tw=(D.GAMES||[]).find(g=>g[0]===D.META.nextWeek&&!g[5]&&(g[1]===A||g[2]===A));const ng=tw?{away:tw[1],home:tw[2],d:tw[6]}:S.next;body.innerHTML=ng?`<p class="small">Next game: ${NM[ng.away]} at ${NM[ng.home]}, ${when(ng.d)}</p>`:'';return;}
   const gs=S.games;const tp=gs.map(()=>null);
   const nextTxt=S.next?`Next: Week ${S.next.w} ${S.next.away===A?'at the '+NM[S.next.home]:'vs. the '+NM[S.next.away]}, ${when(S.next.d).split(' · ')[0]}`:'';
   const clinchable=new Set();Object.values(S.cells).forEach(c=>['berth','div','bye'].forEach(g=>{if(st[g]==='open'&&c[g]==='yes')clinchable.add(g);}));
