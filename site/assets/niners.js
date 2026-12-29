@@ -11,7 +11,22 @@ const {D,NM,when,rec,recOf,scenarioLines}=window.U;const A=D.A;const S=D.SFWEEK;
   h.textContent=`Can the ${NM[A]} clinch ${gName[goal]} this week?`;
   const lines=scenarioLines(A).clinch;
   const already=[];if(st.berth==='clinched')already.push('a playoff spot');if(st.div==='clinched')already.push('the '+divShort+' title');
-  sd.innerHTML=(already.length?`The ${NM[A]} (${recOf[A]}) have already clinched ${already.join(' and ')}. `:`The ${NM[A]} are ${recOf[A]}. `)+(lines.length?lines.map(l=>l.replace(/^<b>.*?<\/b> /,'They ')).join(' '):`They can’t clinch anything new this week.`);
+  // Ties: the model leaves them out, so check by hand whether a tie between two rivals opens a No. 1 seed path.
+  const tieTxt=(function(){if(goal!=='bye'||!D.TABLE||!D.GAMES)return '';const NFC=new Set(D.TABLE.map(r=>r.t));const wk=D.META.nextWeek;
+    const R={};NFC.forEach(t=>R[t]={w:0,l:0,t:0,left:[]});
+    D.GAMES.forEach(g=>{const [w,a,h,as,hs,fin]=g;[a,h].forEach(t=>{if(!R[t])return;if(fin){if(as===hs)R[t].t++;else if((t===a)===(as>hs))R[t].w++;else R[t].l++;}else R[t].left.push(g);});});
+    const mine=R[A].left.find(g=>g[0]===wk);if(!mine)return '';const opp=mine[1]===A?mine[2]:mine[1];
+    const G=t=>R[t].w+R[t].l+R[t].t+R[t].left.length;
+    const worstA=(R[A].w+1+0.5*R[A].t)/G(A);
+    const out=[];
+    D.GAMES.filter(g=>g[0]===wk&&!g[5]&&NFC.has(g[1])&&NFC.has(g[2])&&g[1]!==A&&g[2]!==A).forEach(g=>{
+      const ok=[...NFC].filter(t=>t!==A).every(t=>{const r=R[t];const tied=t===g[1]||t===g[2];const best=(r.w+r.left.length-(tied?1:0)+0.5*(r.t+(tied?1:0)))/G(t);return worstA>best;});
+      if(ok)out.push({x:g[1],y:g[2]});});
+    if(!out.length)return '';
+    const pair=out.map(o=>`the ${NM[o.x]} and ${NM[o.y]} tie`).join(' or ');
+    return {pair,opp};})();
+  const tieLine=tieTxt?`They can clinch the No. 1 seed if they beat the ${NM[tieTxt.opp]} and ${tieTxt.pair}. That’s their only path this week.`:'';
+  sd.innerHTML=(already.length?`The ${NM[A]} (${recOf[A]}) have already clinched ${already.join(' and ')}. `:`The ${NM[A]} are ${recOf[A]}. `)+(lines.length?lines.map(l=>l.replace(/^<b>.*?<\/b> /,'They ')).join(' ')+(tieTxt?` They can also clinch the No. 1 seed if they beat the ${NM[tieTxt.opp]} and ${tieTxt.pair}.`:''):(tieLine||`They can’t clinch anything new this week.`));
   if(!S.cells){const tw=(D.GAMES||[]).find(g=>g[0]===D.META.nextWeek&&!g[5]&&(g[1]===A||g[2]===A));const ng=tw?{away:tw[1],home:tw[2],d:tw[6]}:S.next;body.innerHTML=ng?`<p class="small">Next game: ${NM[ng.away]} at ${NM[ng.home]}, ${when(ng.d)}</p>`:'';return;}
   const gs=S.games;const tp=gs.map(()=>null);
   const nextTxt=S.next?`Next: Week ${S.next.w} ${S.next.away===A?'at the '+NM[S.next.home]:'vs. the '+NM[S.next.away]}, ${when(S.next.d).split(' · ')[0]}`:'';
